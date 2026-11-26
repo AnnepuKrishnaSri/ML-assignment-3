@@ -1,0 +1,20 @@
+{
+  "roll_number": "M26ECC003",
+  "seed": 26003,
+  "latent_dimensions": [
+    16,
+    128,
+    1024
+  ],
+  "autoencoder_epochs": 30,
+  "autoencoder_learning_rate": 0.001,
+  "batch_size": 128,
+  "noise_sigma": 0.2,
+  "linear_probe_weight_decays": [
+    0,
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "linear_probe_epochs": 40
+}

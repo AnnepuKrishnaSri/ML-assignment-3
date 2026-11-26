@@ -1,0 +1,70 @@
+{'xtr': (45000, 3, 32, 32), 'ytr': (45000,), 'xva': (5000, 3, 32, 32), 'yva': (5000,), 'xte': (10000, 3, 32, 32), 'yte': (10000,)} device: cuda
+[ae_16] ep0 train 0.02419 val 0.01856
+[ae_16] ep5 train 0.01699 val 0.01689
+[ae_16] ep10 train 0.01657 val 0.01658
+[ae_16] ep15 train 0.01627 val 0.01643
+[ae_16] ep20 train 0.01602 val 0.01637
+[ae_16] ep25 train 0.01589 val 0.01624
+[ae_16] ep29 train 0.01583 val 0.01623
+[ae_128] ep0 train 0.01964 val 0.01142
+[ae_128] ep5 train 0.00607 val 0.00574
+[ae_128] ep10 train 0.00524 val 0.00511
+[ae_128] ep15 train 0.00498 val 0.00489
+[ae_128] ep20 train 0.00478 val 0.00478
+[ae_128] ep25 train 0.00469 val 0.00469
+[ae_128] ep29 train 0.00465 val 0.00467
+[ae_1024] ep0 train 0.01846 val 0.01121
+[ae_1024] ep5 train 0.00485 val 0.00453
+[ae_1024] ep10 train 0.00361 val 0.00341
+[ae_1024] ep15 train 0.00302 val 0.00289
+[ae_1024] ep20 train 0.00263 val 0.00258
+[ae_1024] ep25 train 0.00246 val 0.00240
+[ae_1024] ep29 train 0.00240 val 0.00237
+
+=== Q3(a) ===
+| latent_dim | params | val_mse | best_epoch |
+|---|---|---|---|
+| 16 | 398995 | 0.0162 | 29 |
+| 128 | 857859 | 0.0047 | 29 |
+| 1024 | 4528771 | 0.0024 | 29 |
+Selected (lowest validation MSE): latent=1024; test MSE = 0.00235
+[dae] ep0 train 0.01934 val 0.01218
+[dae] ep5 train 0.00667 val 0.00651
+[dae] ep10 train 0.00573 val 0.00570
+[dae] ep15 train 0.00525 val 0.00524
+[dae] ep20 train 0.00499 val 0.00492
+[dae] ep25 train 0.00480 val 0.00480
+[dae] ep29 train 0.00475 val 0.00477
+[cache] loaded cnn_clean (lr=0.001)
+
+=== Q3(b) VALIDATION sanity (sigma=0.2) ===
+| input | clf_acc | mse_vs_clean |
+|---|---|---|
+| clean image | 0.8418 | 0.0000 |
+| noisy image | 0.1226 | 0.0333 |
+| clean-AE recon(noisy) | 0.4000 | 0.0063 |
+| DAE recon(noisy) | 0.4242 | 0.0048 |
+| clean-AE recon(clean) | 0.5746 | 0.0024 |
+| DAE recon(clean) | 0.4484 | 0.0042 |
+
+=== Q3(b) TEST ===
+| input | clf_acc | mse_vs_clean |
+|---|---|---|
+| clean image | 0.8407 | 0.0000 |
+| noisy image | 0.1216 | 0.0333 |
+| clean-AE recon(noisy) | 0.3963 | 0.0063 |
+| DAE recon(noisy) | 0.4222 | 0.0047 |
+| clean-AE recon(clean) | 0.5695 | 0.0023 |
+| DAE recon(clean) | 0.4545 | 0.0042 |
+Fraction of the noise-induced accuracy loss recovered by the DAE: 41.80% (DAE recon(clean) acc 0.454 shows the ceiling imposed by the bottleneck itself)
+
+=== Q3(c) TEST: reconstruction vs class information (frozen encoders, linear probe) ===
+| model | latent_dim | test_mse_clean | probe_val_acc | probe_wd | probe_test_acc |
+|---|---|---|---|---|---|
+| AE_d16 | 16 | 0.0162 | 0.3386 | 0.0001 | 0.3410 |
+| AE_d128 | 128 | 0.0046 | 0.3896 | 0.0100 | 0.3980 |
+| AE_d1024 | 1024 | 0.0023 | 0.4994 | 0.0010 | 0.5042 |
+| DAE_d1024 | 1024 | 0.0042 | 0.5238 | 0 | 0.5249 |
+| random_enc_d1024 | 1024 | nan | 0.4704 | 0 | 0.4691 |
+| raw_pixels | 3072 | nan | 0.3936 | 0.0100 | 0.3845 |
+Spearman(-MSE, probe acc) over the 4 trained models: 0.80 (only 4 points - interpret as ordering agreement, not a statistic)

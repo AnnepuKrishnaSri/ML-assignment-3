@@ -1,0 +1,49 @@
+{'xtr': (45000, 3, 32, 32), 'ytr': (45000,), 'xva': (5000, 3, 32, 32), 'yva': (5000,), 'xte': (10000, 3, 32, 32), 'yte': (10000,)} device: cuda
+[cache] loaded cnn_clean (lr=0.001)
+[cache] loaded mlp_1x (lr=0.001)
+ ep  0 train 0.331 val 0.407
+ ep  5 train 0.745 val 0.526
+ ep  9 train 0.982 val 0.532
+[cnn_perm] lr=0.001 best val acc=0.5334
+ ep  0 train 0.412 val 0.458
+ ep  5 train 0.598 val 0.529
+ ep  9 train 0.659 val 0.539
+[mlp_perm] lr=0.001 best val acc=0.5416
+ ep  0 train 0.561 val 0.641
+ ep  5 train 0.914 val 0.790
+ ep  9 train 0.996 val 0.825
+[cnn_gray] lr=0.001 best val acc=0.8248
+
+=== Q2 table: models ===
+| model | params | lr |
+|---|---|---|
+| CNN | 307946 | 0.0010 |
+| MLP (2x97) | 308955 | 0.0010 |
+
+=== Q2 test accuracy: clean vs permuted ===
+| condition | CNN | MLP | gap_CNN_minus_MLP |
+|---|---|---|---|
+| clean | 0.8407 | 0.5458 | 0.2949 |
+| permuted | 0.5296 | 0.5437 | -0.0141 |
+Expectation was: MLP unchanged by pixel permutation (+-2 pts); CNN drops sharply toward/below MLP level.
+CNN change: -0.3111 | MLP change: -0.0021
+
+=== Q2(c) test-time conditions (confidence / error analysis) ===
+| model_cond | acc | mean_conf | conf_correct | conf_wrong | frac_errors_conf_gt_0p9 | ece |
+|---|---|---|---|---|---|---|
+| CNN/clean | 0.8407 | 0.8954 | 0.9318 | 0.7037 | 0.2090 | 0.0547 |
+| CNN/grayscale | 0.7844 | 0.8614 | 0.9113 | 0.6801 | 0.1902 | 0.0770 |
+| CNN/shuffle_2x2 | 0.6047 | 0.8017 | 0.8679 | 0.7005 | 0.2211 | 0.1972 |
+| CNN/shuffle_4x4 | 0.2075 | 0.7033 | 0.7228 | 0.6982 | 0.2394 | 0.4958 |
+| CNN/shuffle_8x8 | 0.1879 | 0.8253 | 0.8290 | 0.8245 | 0.5312 | 0.6374 |
+| MLP/clean | 0.5458 | 0.5975 | 0.6795 | 0.4989 | 0.0238 | 0.0518 |
+| MLP/grayscale | 0.4014 | 0.4943 | 0.5734 | 0.4413 | 0.0072 | 0.0929 |
+| MLP/shuffle_2x2 | 0.3799 | 0.5344 | 0.6062 | 0.4904 | 0.0271 | 0.1545 |
+| MLP/shuffle_4x4 | 0.1571 | 0.4800 | 0.5197 | 0.4726 | 0.0219 | 0.3229 |
+| MLP/shuffle_8x8 | 0.2014 | 0.4723 | 0.5224 | 0.4597 | 0.0131 | 0.2709 |
+| CNN_retrained_on_gray/grayscale | 0.8289 | 0.8874 | 0.9271 | 0.6948 | 0.2063 | 0.0585 |
+
+CNN drop: grayscale(test-time) 0.056 | shuffle 4x4 0.633 | retrained-on-gray 0.012
+Larger drop under grayscale -> explanation A (colour); larger under shuffle -> B (spatial arrangement).
+Caveat for the report: test-time perturbations are also a distribution shift; the retrained-gray number
+controls for that for colour but there is no equally cheap control for shuffling (see Q2b for the retrained version).

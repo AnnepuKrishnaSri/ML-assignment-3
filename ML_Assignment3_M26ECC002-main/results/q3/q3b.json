@@ -1,0 +1,37 @@
+{
+  "table": [
+    {
+      "input": "clean image",
+      "clf_acc": 0.8406999707221985,
+      "mse_vs_clean": 0.0
+    },
+    {
+      "input": "noisy image",
+      "clf_acc": 0.12159999459981918,
+      "mse_vs_clean": 0.03329867497086525
+    },
+    {
+      "input": "clean-AE recon(noisy)",
+      "clf_acc": 0.39629998803138733,
+      "mse_vs_clean": 0.006266993470489979
+    },
+    {
+      "input": "DAE recon(noisy)",
+      "clf_acc": 0.4221999943256378,
+      "mse_vs_clean": 0.004741089418530464
+    },
+    {
+      "input": "clean-AE recon(clean)",
+      "clf_acc": 0.5694999694824219,
+      "mse_vs_clean": 0.0023496125359088182
+    },
+    {
+      "input": "DAE recon(clean)",
+      "clf_acc": 0.4544999897480011,
+      "mse_vs_clean": 0.004208626225590706
+    }
+  ],
+  "recovery_fraction": 0.4180225416592996,
+  "sigma": 0.2,
+  "selected_latent": 1024
+}

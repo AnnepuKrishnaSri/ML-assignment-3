@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "latent_dim": 16,
+      "params": 398995,
+      "val_mse": 0.016230592504143715,
+      "best_epoch": 29
+    },
+    {
+      "latent_dim": 128,
+      "params": 857859,
+      "val_mse": 0.004671668633818626,
+      "best_epoch": 29
+    },
+    {
+      "latent_dim": 1024,
+      "params": 4528771,
+      "val_mse": 0.0023693449329584837,
+      "best_epoch": 29
+    }
+  ],
+  "selected": 1024,
+  "selected_test_mse": 0.002349612768739462
+}

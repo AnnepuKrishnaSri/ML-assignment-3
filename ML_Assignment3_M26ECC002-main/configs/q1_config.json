@@ -1,0 +1,21 @@
+{
+  "roll_number": "M26ECC003",
+  "seed": 26003,
+  "classifier_epochs": 10,
+  "classifier_learning_rates": [
+    0.001
+  ],
+  "batch_size": 128,
+  "weight_decay": 0.01,
+  "memorisation_hidden_layers": [
+    512,
+    512
+  ],
+  "memorisation_epochs": 40,
+  "memorisation_learning_rate": 0.001,
+  "label_corruption_fractions": [
+    0.0,
+    0.3,
+    1.0
+  ]
+}
